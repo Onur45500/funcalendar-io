@@ -74,7 +74,7 @@ Simply go to [https://funcalendar.io](https://funcalendar.io) and start creating
 ## 📱 **Screenshots**
 
 <div align="center">
-  <img src="https://via.placeholder.com/800x400/ec4899/ffffff?text=FunCalendar.io+Interface" alt="FunCalendar.io Interface" width="800" height="400">
+  <img src="main-interface.png" alt="FunCalendar.io Interface" width="800" height="400">
   <br>
   <em>Beautiful, intuitive interface for creating weekly calendars</em>
 </div>
