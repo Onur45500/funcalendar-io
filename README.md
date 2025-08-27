@@ -74,10 +74,13 @@ Simply go to [https://funcalendar.io](https://funcalendar.io) and start creating
 ## 📱 **Screenshots**
 
 <div align="center">
-  <img src="main-interface.png" alt="FunCalendar.io Interface" width="800" height="400">
+  <a href="https://funcalendar.io" target="_blank" rel="noopener noreferrer">
+    <img src="main-interface.png" alt="FunCalendar.io Interface" width="800" height="400" style="cursor: pointer; transition: transform 0.2s ease-in-out;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+  </a>
   <br>
-  <em>Beautiful, intuitive interface for creating weekly calendars</em>
+  <em>Beautiful, intuitive interface for creating weekly calendars - <strong>Click to visit FunCalendar.io!</strong></em>
 </div>
+
 
 ---
 
