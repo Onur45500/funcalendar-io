@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>FunCalendar.io - Free Weekly Calendar Creator | Beautiful Online Planner Demo</title>
+    <meta name="description" content="Create stunning weekly calendars online for free! FunCalendar.io offers 5 beautiful themes, drag-drop images, GIFs, and instant export. Perfect for families, streamers, teachers, and content creators. No signup required! | Créez de magnifiques calendriers hebdomadaires gratuits en ligne avec FunCalendar.io!">
+    <meta name="keywords" content="free weekly calendar maker, online calendar creator, weekly planner app, calendar design tool, funcalendar, fun calendar maker, weekly schedule creator, free calendar generator, online planner tool, weekly agenda maker, calendar template creator, custom weekly calendar, digital calendar maker, interactive calendar builder, weekly organizer online, calendar app free, schedule maker online, weekly planning tool, calendar creator no signup, free online planner, créateur calendrier gratuit, planificateur hebdomadaire gratuit, calendrier en ligne gratuit, créer calendrier semaine, outil calendrier français, planificateur français, calendrier personnalisé gratuit, organisateur semaine gratuit, calendrier coloré français, planning hebdomadaire créateur">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://funcalendar.io/">
+    <meta property="og:title" content="FunCalendar.io - Free Weekly Calendar Creator">
+    <meta property="og:description" content="Create stunning weekly calendars online for free! 5 beautiful themes, drag-drop images & GIFs, instant export. Perfect for families, streamers, teachers. No signup required!">
+    <meta property="og:image" content="https://funcalendar.io/og-image.png">
+    
+    <!-- Twitter Cards -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://funcalendar.io/">
+    <meta property="twitter:title" content="FunCalendar.io - Free Weekly Calendar Creator">
+    <meta property="twitter:description" content="Create stunning weekly calendars online for free! 5 beautiful themes, drag-drop images & GIFs, instant export. No signup required!">
+    <meta property="twitter:image" content="https://funcalendar.io/twitter-card-en.png">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://funcalendar.io/">
+    
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Comic+Neue:wght@300;400;700&family=Fredoka+One&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <style>
+        /* Import Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Comic+Neue:wght@300;400;700&family=Fredoka+One&display=swap');
+
+        /* Smooth, colorful animations for Super Hello-inspired design */
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0px) rotate(0deg);
+          }
+          50% {
+            transform: translateY(-15px) rotate(2deg);
+          }
+        }
+
+        @keyframes pulse-glow {
+          0%, 100% {
+            opacity: 0.6;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 0.9;
+            transform: scale(1.08);
+          }
+        }
+
+        @keyframes gradient-shift {
+          0% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
+          100% {
+            background-position: 0% 50%;
+          }
+        }
+
+        @keyframes squiggle {
+          0% {
+            transform: translateX(0) rotate(0deg);
+          }
+          50% {
+            transform: translateX(8px) rotate(1deg);
+          }
+          100% {
+            transform: translateX(0) rotate(0deg);
+          }
+        }
+
+        @keyframes bounce-gentle {
+          0%, 100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-8px);
+          }
+        }
+
+        @keyframes rotate-slow {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        /* Super Hello-inspired design styles */
+        .hero-gradient {
+          background: linear-gradient(-45deg, #ec4899, #f59e0b, #3b82f6, #8b5cf6);
+          background-size: 400% 400%;
+          animation: gradient-shift 8s ease infinite;
+        }
+
+        .floating-element {
+          animation: float 4s ease-in-out infinite;
+        }
+
+        .pulse-glow {
+          animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .squiggle-animation {
+          animation: squiggle 6s ease-in-out infinite;
+        }
+
+        .bounce-gentle {
+          animation: bounce-gentle 2s ease-in-out infinite;
+        }
+
+        .rotate-slow {
+          animation: rotate-slow 20s linear infinite;
+        }
+
+        /* Smooth curved shapes */
+        .curved-shape {
+          border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+
+        .curved-shape-alt {
+          border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        }
+
+        /* Colorful card styles */
+        .colorful-card {
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+          backdrop-filter: blur(20px);
+          border: 2px solid rgba(255, 255, 255, 0.3);
+          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .colorful-card:hover {
+          transform: translateY(-8px) scale(1.02);
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+          border-color: rgba(236, 72, 153, 0.3);
+        }
+
+        /* Enhanced button styles with smooth animations */
+        .smooth-button {
+          position: relative;
+          overflow: hidden;
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          background: linear-gradient(135deg, #ec4899, #8b5cf6);
+        }
+
+        .smooth-button::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+          transition: left 0.6s ease;
+        }
+
+        .smooth-button:hover::before {
+          left: 100%;
+        }
+
+        .smooth-button:hover {
+          transform: translateY(-2px) scale(1.05);
+          box-shadow: 0 12px 24px rgba(236, 72, 153, 0.3);
+        }
+
+        /* Notebook-style card design */
+        .notebook-page {
+          position: relative;
+          background: white;
+          border: 4px solid #1f2937;
+          border-radius: 24px;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+          overflow: hidden;
+        }
+
+        .spiral-binding {
+          position: absolute;
+          top: -8px;
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          gap: 8px;
+          z-index: 10;
+        }
+
+        .spiral-dot {
+          width: 12px;
+          height: 12px;
+          background: #1f2937;
+          border-radius: 50%;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Enhanced card styles for notebook layout */
+        .notebook-card {
+          background: white;
+          border: 2px solid #e5e7eb;
+          border-radius: 16px;
+          padding: 24px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          position: relative;
+          overflow: hidden;
+        }
+
+        .notebook-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+          border-color: #ec4899;
+        }
+
+        .notebook-card.colorful {
+          background: linear-gradient(135deg, var(--card-color-start), var(--card-color-end));
+          color: white;
+          border: none;
+        }
+
+        .notebook-card.colorful:hover {
+          transform: translateY(-4px) scale(1.02);
+          box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Card color variations */
+        .notebook-card.pink {
+          --card-color-start: #ec4899;
+          --card-color-end: #db2777;
+          --icon-color-start: #f472b6;
+          --icon-color-end: #ec4899;
+        }
+
+        .notebook-card.yellow {
+          --card-color-start: #f59e0b;
+          --card-color-end: #d97706;
+          --icon-color-start: #fbbf24;
+          --icon-color-end: #f59e0b;
+        }
+
+        .notebook-card.purple {
+          --card-color-start: #8b5cf6;
+          --card-color-end: #7c3aed;
+          --icon-color-start: #a78bfa;
+          --icon-color-end: #8b5cf6;
+        }
+
+        .notebook-card.blue {
+          --card-color-start: #3b82f6;
+          --card-color-end: #2563eb;
+          --icon-color-start: #60a5fa;
+          --icon-color-end: #3b82f6;
+        }
+
+        .notebook-card.green {
+          --card-color-start: #10b981;
+          --card-color-end: #059669;
+          --icon-color-start: #34d399;
+          --icon-color-end: #10b981;
+        }
+
+
+
+        /* Responsive design */
+        @media (max-width: 640px) {
+          .hero-gradient {
+            background-size: 200% 200%;
+          }
+          
+          .floating-element {
+            animation-duration: 3s;
+          }
+          
+          .pulse-glow {
+            animation-duration: 2s;
+          }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+          .floating-element,
+          .pulse-glow,
+          .squiggle-animation,
+          .hero-gradient,
+          .bounce-gentle,
+          .rotate-slow {
+            animation: none;
+          }
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen bg-white relative overflow-hidden">
+        <!-- Smooth decorative elements -->
+        <div class="absolute inset-0">
+            <!-- Smooth curved shapes -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-pink-400/20 to-purple-500/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-tr from-blue-400/20 to-cyan-500/20 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-yellow-400/20 to-orange-500/20 rounded-full blur-3xl"></div>
+            
+            <!-- Smooth squiggly lines -->
+            <div class="absolute top-1/4 right-1/4 w-32 h-8 opacity-30">
+                <svg viewBox="0 0 128 32" fill="none" class="w-full h-full">
+                    <path d="M0 16 Q32 0 64 16 T128 16" stroke="currentColor" stroke-width="3" class="text-pink-400" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="absolute bottom-1/3 left-1/4 w-24 h-6 opacity-30">
+                <svg viewBox="0 0 96 24" fill="none" class="w-full h-full">
+                    <path d="M0 12 Q24 0 48 12 T96 12" stroke="currentColor" stroke-width="3" class="text-blue-400" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="absolute top-2/3 right-1/3 w-20 h-5 opacity-30">
+                <svg viewBox="0 0 80 20" fill="none" class="w-full h-full">
+                    <path d="M0 10 Q20 0 40 10 T80 10" stroke="currentColor" stroke-width="3" class="text-yellow-400" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Language Switcher -->
+        <div class="absolute top-6 right-6 z-20">
+            <div class="relative group">
+                <button class="flex items-center justify-center gap-1.5 sm:gap-2 bg-gradient-to-r from-pink-500/20 to-purple-500/20 backdrop-blur-sm border border-white/30 rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 text-white hover:from-pink-500/30 hover:to-purple-500/30 hover:border-white/40 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105" onclick="toggleLanguageMenu()">
+                    <i data-lucide="globe" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                    <span class="text-sm sm:text-base font-semibold" id="current-flag">🇺🇸</span>
+                </button>
+                
+                <div class="absolute right-0 top-full mt-2 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl py-2 min-w-[140px] sm:min-w-[160px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 transform origin-top-right scale-95 group-hover:scale-100" id="language-menu">
+                    <button onclick="switchLanguage('en')" class="w-full text-left px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base hover:bg-white/20 transition-all duration-200 flex items-center gap-3 text-white/90 hover:text-white language-option" data-lang="en">
+                        <span class="text-lg sm:text-xl">🇺🇸</span>
+                        <span class="font-medium">English</span>
+                        <div class="ml-auto w-2 h-2 bg-white rounded-full language-indicator" style="display: block;"></div>
+                    </button>
+                    <button onclick="switchLanguage('fr')" class="w-full text-left px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base hover:bg-white/20 transition-all duration-200 flex items-center gap-3 text-white/90 hover:text-white language-option" data-lang="fr">
+                        <span class="text-lg sm:text-xl">🇫🇷</span>
+                        <span class="font-medium">Français</span>
+                        <div class="ml-auto w-2 h-2 bg-white rounded-full language-indicator" style="display: none;"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="relative z-10">
+            <!-- Hero Section - Pink Background -->
+            <div class="bg-gradient-to-br from-pink-400 to-pink-600 relative">
+                <!-- Smooth wave divider -->
+                <div class="absolute bottom-0 left-0 right-0 w-full">
+                    <svg viewBox="0 0 1200 120" fill="none" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+                        <path d="M0 120 L0 80 Q150 40 300 80 T600 80 T900 80 T1200 80 L1200 120 Z" fill="#f3f4f6"/>
+                    </svg>
+                </div>
+                
+                <div class="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
+                    <div class="flex flex-col lg:flex-row items-center justify-center gap-8 sm:gap-12 lg:gap-16 mb-8 sm:mb-12 max-w-7xl mx-auto">
+                        <!-- Left Content -->
+                        <div class="flex-1 text-center lg:text-left lg:pr-8 max-w-2xl">
+                            <div class="mb-4 sm:mb-6">
+                                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black text-white mb-3 sm:mb-4 leading-tight">
+                                    <a href="https://funcalendar.io" class="bg-gradient-to-r from-white via-yellow-200 to-white bg-clip-text text-transparent hover:from-yellow-200 hover:via-white hover:to-yellow-200 transition-all duration-300 hover:scale-105 inline-block" data-en="FunCalendar.io" data-fr="FunCalendar.io" title="Visit FunCalendar.io - Free Weekly Calendar Creator">
+                                        FunCalendar.io
+                                    </a>
+                                </h1>
+                                <p class="text-lg sm:text-xl lg:text-2xl font-bold text-white/95 mb-3 sm:mb-4" data-en="Create Beautiful Calendars" data-fr="Créer de beaux calendriers">
+                                    Create Beautiful Calendars
+                                </p>
+                                <p class="text-base sm:text-lg text-white/85 mb-4 sm:mb-6 max-w-2xl" data-en="Design amazing weekly schedules with unlimited personalization. Perfect for organizing your life with style. <a href='https://funcalendar.io' class='text-yellow-200 hover:text-white underline hover:no-underline transition-all duration-300' title='Try FunCalendar.io Now'>Try it now</a> and create your first calendar in minutes!" data-fr="Concevez des plannings hebdomadaires étonnants avec une personnalisation illimitée. Parfait pour organiser votre vie avec style. <a href='https://funcalendar.io' class='text-yellow-200 hover:text-white underline hover:no-underline transition-all duration-300' title='Essayez FunCalendar.io Maintenant'>Essayez-le maintenant</a> et créez votre premier calendrier en minutes !">
+                                    Design amazing weekly schedules with unlimited personalization. Perfect for organizing your life with style. <a href="https://funcalendar.io" class="text-yellow-200 hover:text-white underline hover:no-underline transition-all duration-300" title="Try FunCalendar.io Now">Try it now</a> and create your first calendar in minutes!
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Illustration -->
+                        <div class="flex-1 flex justify-center lg:justify-center lg:pl-8 max-w-2xl">
+                            <div class="relative">
+                                <!-- Calendar Robot Illustration -->
+                                <div class="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 floating-element" style="animation: float 4s ease-in-out infinite;">
+                                    <!-- Main robot body -->
+                                    <div class="absolute inset-0 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-3xl transform rotate-12 shadow-2xl">
+                                        <div class="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 h-12 sm:h-16 bg-white/20 rounded-2xl flex items-center justify-center">
+                                            <i data-lucide="calendar" class="w-6 h-6 sm:w-8 sm:h-8 text-white"></i>
+                                        </div>
+                                        <div class="absolute top-16 sm:top-20 md:top-24 left-3 sm:left-4 right-3 sm:right-4 h-20 sm:h-24 md:h-32 bg-white/10 rounded-2xl"></div>
+                                        <div class="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 h-6 sm:h-8 bg-white/20 rounded-xl"></div>
+                                    </div>
+                                    
+                                    <!-- Robot arms -->
+                                    <div class="absolute -top-6 sm:-top-8 -left-6 sm:-left-8 w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-teal-400 to-blue-500 rounded-2xl transform -rotate-12 shadow-lg"></div>
+                                    <div class="absolute -top-6 sm:-top-8 -right-6 sm:-right-8 w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl transform rotate-12 shadow-lg"></div>
+                                    
+                                    <!-- Small human figures -->
+                                    <div class="absolute -bottom-3 sm:-bottom-4 -left-3 sm:-left-4 w-6 h-6 sm:w-8 sm:h-8 bg-blue-500 rounded-full shadow-lg"></div>
+                                    <div class="absolute -bottom-3 sm:-bottom-4 -right-3 sm:-right-4 w-6 h-6 sm:w-8 sm:h-8 bg-purple-500 rounded-full shadow-lg"></div>
+                                    <div class="absolute -bottom-6 sm:-bottom-8 left-1/2 transform -translate-x-1/2 w-6 h-6 sm:w-8 sm:h-8 bg-green-500 rounded-full shadow-lg"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- How It Works Section - Integrated into Hero -->
+                    <div class="max-w-5xl mx-auto">
+                        <div class="text-center mb-4 sm:mb-6">
+                            <h2 class="text-xl sm:text-2xl lg:text-3xl font-black text-white mb-2 sm:mb-3" data-en="How It Works" data-fr="Comment ça Marche">How It Works</h2>
+                            <p class="text-sm sm:text-base text-white/90 max-w-2xl mx-auto" data-en="Create your perfect weekly calendar in just a few simple steps" data-fr="Créez votre calendrier hebdomadaire parfait en quelques étapes simples">Create your perfect weekly calendar in just a few simple steps</p>
+                        </div>
+                        
+                        <!-- Notebook-style card grid -->
+                        <div class="relative bg-white/10 backdrop-blur-sm border-2 border-white/20 rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-2xl">
+                            <!-- Spiral binding dots -->
+                            <div class="absolute -top-1 left-1/2 transform -translate-x-1/2 flex gap-1">
+                                <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white/60 rounded-full"></div>
+                                <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white/60 rounded-full"></div>
+                                <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white/60 rounded-full"></div>
+                                <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white/60 rounded-full"></div>
+                                <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white/60 rounded-full"></div>
+                                <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white/60 rounded-full"></div>
+                                <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white/60 rounded-full"></div>
+                                <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white/60 rounded-full"></div>
+                            </div>
+                            
+                            <!-- Card Grid -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mt-4 sm:mt-6">
+                                <!-- Top Row - 4 cards -->
+                                <div class="bg-white/90 backdrop-blur-sm rounded-lg sm:rounded-xl p-2 sm:p-3 text-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                                    <div class="flex items-start justify-between mb-1 sm:mb-2">
+                                        <h3 class="text-xs sm:text-sm font-bold leading-tight" data-en="Create Calendar" data-fr="Créer un Calendrier">Create Calendar</h3>
+                                        <div class="w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-pink-400 to-pink-500 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="plus" class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-gray-600 leading-relaxed" data-en="Start with a beautiful template and customize it to your needs. <a href='https://funcalendar.io' class='text-blue-600 hover:text-blue-800 underline' title='Create Calendar Template'>Create yours now</a>" data-fr="Commencez avec un beau modèle et personnalisez-le selon vos besoins. <a href='https://funcalendar.io' class='text-blue-600 hover:text-blue-800 underline' title='Créer un Modèle de Calendrier'>Créez le vôtre maintenant</a>">Start with a beautiful template and customize it to your needs. <a href="https://funcalendar.io" class="text-blue-600 hover:text-blue-800 underline" title="Create Calendar Template">Create yours now</a></p>
+                                </div>
+                                
+                                <div class="bg-white/90 backdrop-blur-sm rounded-lg sm:rounded-xl p-2 sm:p-3 text-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                                    <div class="flex items-start justify-between mb-1 sm:mb-2">
+                                        <h3 class="text-xs sm:text-sm font-bold leading-tight" data-en="Customize Design" data-fr="Personnaliser le Design">Customize Design</h3>
+                                        <div class="w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-purple-400 to-purple-500 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="palette" class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-gray-600 leading-relaxed" data-en="Choose from 5+ beautiful themes and add your own colors" data-fr="Choisissez parmi 5+ beaux thèmes et ajoutez vos propres couleurs">Choose from 5+ beautiful themes and add your own colors</p>
+                                </div>
+                                
+                                <div class="bg-white/90 backdrop-blur-sm rounded-lg sm:rounded-xl p-2 sm:p-3 text-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative">
+                                    <div class="flex items-start justify-between mb-1 sm:mb-2">
+                                        <h3 class="text-xs sm:text-sm font-bold leading-tight" data-en="Add Events" data-fr="Ajouter des Événements">Add Events</h3>
+                                        <div class="w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="calendar" class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-gray-600 leading-relaxed" data-en="Drag and drop images, GIFs, and text to create your schedule. <a href='https://funcalendar.io' class='text-yellow-600 hover:text-yellow-800 underline' title='Add Events to Calendar'>Add events now</a>" data-fr="Glissez et déposez des images, GIFs et du texte pour créer votre planning. <a href='https://funcalendar.io' class='text-yellow-600 hover:text-yellow-800 underline' title='Ajouter des Événements au Calendrier'>Ajoutez des événements maintenant</a>">Drag and drop images, GIFs, and text to create your schedule. <a href="https://funcalendar.io" class="text-yellow-600 hover:text-yellow-800 underline" title="Add Events to Calendar">Add events now</a></p>
+                                    <!-- Decorative flower icon -->
+                                    <div class="absolute bottom-1 right-1">
+                                        <svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-pink-300" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white/90 backdrop-blur-sm rounded-lg sm:rounded-xl p-2 sm:p-3 text-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                                    <div class="flex items-start justify-between mb-1 sm:mb-2">
+                                        <h3 class="text-xs sm:text-sm font-bold leading-tight" data-en="Share & Export" data-fr="Partager et Exporter">Share & Export</h3>
+                                        <div class="w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-blue-400 to-blue-500 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="zap" class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-gray-600 leading-relaxed" data-en="Export as PNG and share with friends and family. <a href='https://funcalendar.io' class='text-blue-600 hover:text-blue-800 underline' title='Export Calendar'>Export now</a>" data-fr="Exportez en PNG ou PDF et partagez avec vos amis et votre famille. <a href='https://funcalendar.io' class='text-blue-600 hover:text-blue-800 underline' title='Exporter le Calendrier'>Exportez maintenant</a>">Export as PNG or PDF and share with friends and family. <a href="https://funcalendar.io" class="text-blue-600 hover:text-blue-800 underline" title="Export Calendar">Export now</a></p>
+                                </div>
+                                
+                                <!-- Bottom Row - 3 cards (last one wider) -->
+                                <div class="bg-white/90 backdrop-blur-sm rounded-lg sm:rounded-xl p-2 sm:p-3 text-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                                    <div class="flex items-start justify-between mb-1 sm:mb-2">
+                                        <h3 class="text-xs sm:text-sm font-bold leading-tight" data-en="Beautiful Themes" data-fr="Beaux Thèmes">Beautiful Themes</h3>
+                                        <div class="w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-green-400 to-green-500 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="sparkles" class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-gray-600 leading-relaxed" data-en="5+ stunning themes including Minimalist, Nature, and Gaming. <a href='https://funcalendar.io' class='text-green-600 hover:text-green-800 underline' title='Browse Calendar Themes'>Browse themes</a>" data-fr="5+ thèmes magnifiques incluant Minimaliste, Nature et Gaming. <a href='https://funcalendar.io' class='text-green-600 hover:text-green-800 underline' title='Parcourir les Thèmes de Calendrier'>Parcourir les thèmes</a>">5+ stunning themes including Minimalist, Nature, and Gaming. <a href="https://funcalendar.io" class="text-green-600 hover:text-green-800 underline" title="Browse Calendar Themes">Browse themes</a></p>
+                                </div>
+                                
+                                <div class="bg-white/90 backdrop-blur-sm rounded-lg sm:rounded-xl p-2 sm:p-3 text-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative">
+                                    <div class="flex items-start justify-between mb-1 sm:mb-2">
+                                        <h3 class="text-xs sm:text-sm font-bold leading-tight" data-en="Unlimited Revisions" data-fr="Révisions Illimitées">Unlimited Revisions</h3>
+                                        <div class="w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-purple-400 to-purple-500 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="check-circle" class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-gray-600 leading-relaxed" data-en="Edit and revise your calendar as many times as you want. <a href='https://funcalendar.io' class='text-purple-600 hover:text-purple-800 underline' title='Edit Calendar'>Start editing</a>" data-fr="Modifiez et révisez votre calendrier autant de fois que vous voulez. <a href='https://funcalendar.io' class='text-purple-600 hover:text-purple-800 underline' title='Modifier le Calendrier'>Commencez à modifier</a>">Edit and revise your calendar as many times as you want. <a href="https://funcalendar.io" class="text-purple-600 hover:text-purple-800 underline" title="Edit Calendar">Start editing</a></p>
+                                    <!-- Decorative star icon -->
+                                    <div class="absolute bottom-1 right-1">
+                                        <svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-yellow-300" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2L15.09 8.26L22 9L16.5 13.74L18.18 20.02L12 16.77L5.82 20.02L7.5 13.74L2 9L8.91 8.26L12 2Z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                
+                                <!-- Large promotional card -->
+                                <div class="col-span-2 bg-white/90 backdrop-blur-sm rounded-lg sm:rounded-xl p-2 sm:p-3 text-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
+                                    <!-- Wavy top edge effect -->
+                                    <div class="absolute top-0 left-0 right-0 h-1.5 sm:h-2 bg-gradient-to-r from-pink-400/20 to-purple-400/20" style="clip-path: polygon(0 0, 100% 0, 95% 100%, 85% 0, 75% 100%, 65% 0, 55% 100%, 45% 0, 35% 100%, 25% 0, 15% 100%, 5% 0, 0 100%)"></div>
+                                    
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex-1">
+                                            <h3 class="text-xs sm:text-sm font-bold leading-tight mb-1" data-en="Start Creating Now" data-fr="Commencez à Créer Maintenant">Start Creating Now</h3>
+                                            <p class="text-xs text-gray-600 leading-relaxed" data-en="Join thousands of happy users creating beautiful calendars. <a href='https://funcalendar.io' class='text-pink-600 hover:text-pink-800 underline font-semibold' title='Create Your First Calendar'>Create yours today!</a>" data-fr="Rejoignez des milliers d'utilisateurs heureux créant de beaux calendriers. <a href='https://funcalendar.io' class='text-pink-600 hover:text-pink-800 underline font-semibold' title='Créez Votre Premier Calendrier'>Créez le vôtre aujourd'hui !</a>">Join thousands of happy users creating beautiful calendars. <a href="https://funcalendar.io" class="text-pink-600 hover:text-pink-800 underline font-semibold" title="Create Your First Calendar">Create yours today!</a></p>
+                                        </div>
+                                        
+                                        <!-- Promotional badge -->
+                                        <div class="bg-gradient-to-r from-pink-400 to-purple-500 rounded-full px-1.5 sm:px-2 py-0.5 sm:py-1 border border-white/30">
+                                            <div class="text-center">
+                                                <div class="text-xs text-white/90" data-en="FREE" data-fr="GRATUIT">FREE</div>
+                                                <div class="text-xs font-bold text-white" data-en="FOREVER" data-fr="POUR TOUJOURS">FOREVER</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Decorative heart icon -->
+                                    <div class="absolute bottom-1 right-1">
+                                        <svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-pink-400" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="bg-gray-100 py-8 sm:py-12">
+                <div class="container mx-auto px-4 sm:px-6">
+                    <div class="max-w-6xl mx-auto">
+                        <!-- Empty State with Colorful Design -->
+                        <div class="text-center py-8 sm:py-12">
+                            <div class="relative max-w-2xl mx-auto">
+                                <div class="bg-white border-2 border-gray-200 rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl">
+                                    <!-- Icon -->
+                                    <div class="relative mb-4 sm:mb-6">
+                                        <div class="bg-gradient-to-br from-pink-400 to-purple-500 p-4 sm:p-6 rounded-full w-fit mx-auto shadow-2xl">
+                                            <i data-lucide="calendar" class="w-8 h-8 sm:w-12 sm:h-12 text-white"></i>
+                                        </div>
+                                        <div class="absolute -top-2 sm:-top-3 -right-2 sm:-right-3 w-4 h-4 sm:w-6 sm:h-6 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full shadow-lg flex items-center justify-center">
+                                            <i data-lucide="star" class="w-2 h-2 sm:w-3 sm:h-3 text-white"></i>
+                                        </div>
+                                    </div>
+                                    
+                                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 bg-clip-text text-transparent mb-3 sm:mb-4 leading-tight" data-en="Ready to Create Your First Calendar?" data-fr="Prêt à Créer Votre Premier Calendrier ?">Ready to Create Your First Calendar?</h2>
+                                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed" data-en="Start creating beautiful weekly calendars with our easy-to-use online tool. No registration required!" data-fr="Commencez à créer de beaux calendriers hebdomadaires avec notre outil en ligne facile à utiliser. Aucune inscription requise !">Start creating beautiful weekly calendars with our easy-to-use online tool. No registration required!</p>
+                                    
+                                    <!-- CTA Button -->
+                                    <a href="https://funcalendar.io" class="group bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold text-sm sm:text-base px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-300 min-h-[40px] sm:min-h-[48px] flex items-center justify-center gap-2 mx-auto inline-block">
+                                        <i data-lucide="plus" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                                        <span data-en="Start Creating Now" data-fr="Commencez à Créer Maintenant">Start Creating Now</span>
+                                        <i data-lucide="chevron-right" class="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform duration-300"></i>
+                                    </a>
+                                    
+                                    <!-- Stats -->
+                                    <div class="flex justify-center gap-4 sm:gap-6 mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-200">
+                                        <div class="text-center">
+                                            <div class="text-xl sm:text-2xl font-bold text-gray-800">500+</div>
+                                            <div class="text-xs text-gray-600" data-en="Happy Users" data-fr="Utilisateurs Heureux">Happy Users</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-xl sm:text-2xl font-bold text-gray-800">1000+</div>
+                                            <div class="text-xs text-gray-600" data-en="Calendars Created" data-fr="Calendriers Créés">Calendars Created</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-xl sm:text-2xl font-bold text-gray-800">5+</div>
+                                            <div class="text-xs text-gray-600" data-en="Beautiful Themes" data-fr="Beaux Thèmes">Beautiful Themes</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for language switching -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Language switching functionality
+        function switchLanguage(lang) {
+            // Update current flag
+            const currentFlag = document.getElementById('current-flag');
+            currentFlag.textContent = lang === 'fr' ? '🇫🇷' : '🇺🇸';
+
+            // Update language indicators
+            document.querySelectorAll('.language-indicator').forEach(indicator => {
+                indicator.style.display = 'none';
+            });
+            document.querySelector(`[data-lang="${lang}"] .language-indicator`).style.display = 'block';
+
+            // Update all translatable elements
+            document.querySelectorAll('[data-en][data-fr]').forEach(element => {
+                if (lang === 'fr') {
+                    element.textContent = element.getAttribute('data-fr');
+                } else {
+                    element.textContent = element.getAttribute('data-en');
+                }
+            });
+
+            // Update page title and meta description
+            if (lang === 'fr') {
+                document.title = 'FunCalendar.io - Créateur de Calendrier Hebdomadaire Gratuit | Démo Planificateur en Ligne';
+                document.querySelector('meta[name="description"]').setAttribute('content', 'Créez de magnifiques calendriers hebdomadaires gratuits en ligne avec FunCalendar.io ! 5 thèmes superbes, glisser-déposer d\'images et GIFs, export instantané. Parfait pour les familles, streamers, enseignants. Aucune inscription requise !');
+            } else {
+                document.title = 'FunCalendar.io - Free Weekly Calendar Creator | Beautiful Online Planner Demo';
+                document.querySelector('meta[name="description"]').setAttribute('content', 'Create stunning weekly calendars online for free! FunCalendar.io offers 5 beautiful themes, drag-drop images, GIFs, and instant export. Perfect for families, streamers, teachers, and content creators. No signup required! | Créez de magnifiques calendriers hebdomadaires gratuits en ligne avec FunCalendar.io!');
+            }
+        }
+
+        function toggleLanguageMenu() {
+            const menu = document.getElementById('language-menu');
+            menu.classList.toggle('opacity-100');
+            menu.classList.toggle('visible');
+            menu.classList.toggle('invisible');
+        }
+
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add hover effects for cards
+        document.querySelectorAll('.notebook-card, .colorful-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
