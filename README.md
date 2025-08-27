@@ -30,7 +30,7 @@
 | **🎨 5+ Beautiful Themes** | Minimalist, Nature, Gaming, Kawaii, Cyberpunk | ![Themes](https://img.shields.io/badge/Themes-5%2B-pink) |
 | **🖱️ Drag & Drop Interface** | Easy image, GIF, and text placement | ![Drag & Drop](https://img.shields.io/badge/Drag%20%26%20Drop-Easy-blue) |
 | **📱 Mobile Responsive** | Works perfectly on all devices | ![Mobile](https://img.shields.io/badge/Mobile-Responsive-green) |
-| **💾 Instant Export** | PNG and PDF export options | ![Export](https://img.shields.io/badge/Export-PNG%20%7C%20PDF-orange) |
+| **💾 Instant Export** | PNG export | ![Export](https://img.shields.io/badge/Export-PNG%20%7C%20PDF-orange) |
 | **🌍 Bilingual Support** | English and French interfaces | ![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20FR-purple) |
 | **🔗 Share & Embed** | Share calendars or embed in websites | ![Share](https://img.shields.io/badge/Share-Embed%20Ready-cyan) |
 | **⚡ No Registration** | Start creating immediately | ![Free](https://img.shields.io/badge/Free-No%20Signup-success) |
@@ -53,7 +53,7 @@ Simply go to [https://funcalendar.io](https://funcalendar.io) and start creating
 - Set event times and details
 
 ### **4. Export & Share**
-- Download as PNG or PDF
+- Download as PNG
 - Share with friends and family
 - Embed in your website
 
@@ -119,7 +119,7 @@ Simply go to [https://funcalendar.io](https://funcalendar.io) and start creating
 | **Price** | 🆓 **100% Free** | 💰 Paid subscriptions |
 | **Registration** | ❌ **Not Required** | ✅ Required |
 | **Themes** | 🎨 **5+ Beautiful Themes** | 🎨 Limited options |
-| **Export** | 📤 **PNG & PDF** | 📤 Limited formats |
+| **Export** | 📤 **PNG ** | 📤 Limited formats |
 | **Languages** | 🌍 **EN & FR** | 🌍 English only |
 | **Mobile** | 📱 **Fully Responsive** | 📱 Limited mobile support |
 
@@ -170,7 +170,6 @@ Choose from 5+ professionally designed themes:
 
 ### **💾 Export Options**
 - **PNG Export**: High-quality images for social media
-- **PDF Export**: Perfect for printing
 - **Share Links**: Send calendars to friends
 - **Embed Code**: Add to websites and blogs
 
